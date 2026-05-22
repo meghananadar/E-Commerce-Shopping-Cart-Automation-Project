@@ -60,7 +60,3 @@ Welcome to the **E-Commerce Shopping Cart Automation Project**! This project is 
 4. **View the Report:**
    Once finished, open `test-report.html` in any browser to review the categorized results and screenshot evidence!
 
-## 👩‍💻 Author
-**Meghana Nadar**  
-*Email:* meghananadar878@gmail.com  
-*GitHub:* [@meghananadar](https://github.com/meghananadar)
