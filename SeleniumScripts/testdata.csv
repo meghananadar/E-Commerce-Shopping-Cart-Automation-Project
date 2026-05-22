@@ -1,0 +1,5 @@
+username,password,expectedStatus
+admin,admin123,pass
+wronguser,wrongpass,fail
+' OR '1'='1,anything,fail
+<script>alert('test')</script>,anything,fail

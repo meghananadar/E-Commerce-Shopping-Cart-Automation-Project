@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - E-Commerce</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .register-container {
+            max-width: 400px;
+            margin: 50px auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .register-container h2 { text-align: center; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; }
+        .form-group input { width: 100%; padding: 8px; box-sizing: border-box; }
+        .register-btn { width: 100%; padding: 10px; background-color: #28a745; color: white; border: none; cursor: pointer; border-radius: 4px; }
+        .register-btn:hover { background-color: #218838; }
+        .error-msg { color: red; font-size: 0.9em; display: none; }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">E-Shop</div>
+        <div class="nav-links">
+            <a href="login.html">Login</a>
+            <a href="register.html">Register</a>
+        </div>
+    </nav>
+
+    <div class="register-container">
+        <h2>Create an Account</h2>
+        <div class="form-group">
+            <label for="reg-username">Username</label>
+            <input type="text" id="reg-username" placeholder="Enter username">
+            <span class="error-msg" id="reg-username-error">Username is required</span>
+        </div>
+        <div class="form-group">
+            <label for="reg-email">Email</label>
+            <input type="email" id="reg-email" placeholder="Enter email">
+            <span class="error-msg" id="reg-email-error">Valid email is required</span>
+        </div>
+        <div class="form-group">
+            <label for="reg-password">Password</label>
+            <input type="password" id="reg-password" placeholder="Enter password">
+            <span class="error-msg" id="reg-password-error">Password is required</span>
+        </div>
+        <div class="form-group">
+            <label for="reg-confirm-password">Confirm Password</label>
+            <input type="password" id="reg-confirm-password" placeholder="Confirm password">
+            <span class="error-msg" id="reg-confirm-password-error">Passwords do not match</span>
+        </div>
+        <div class="error-msg" id="form-error" style="text-align:center; margin-bottom: 10px;"></div>
+        <button class="register-btn" id="register-btn">Register</button>
+        <p style="text-align:center; margin-top: 15px;">Already have an account? <a href="login.html">Login here</a></p>
+    </div>
+
+    <script src="js/register.js"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment - E-Commerce Shopping</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">ShopSmart</div>
+            <div class="nav-links">
+                <a href="checkout.html">Back to Shipping</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="auth-container" style="max-width: 500px;">
+        <div class="card">
+            <h2 style="margin-bottom: 1.5rem; text-align: center;">Payment Details</h2>
+            
+            <div id="form-error" class="error-message text-center mb-1"></div>
+
+            <form id="payment-form">
+                <div class="form-group">
+                    <label for="name-on-card">Name on Card</label>
+                    <input type="text" id="name-on-card" class="form-control" placeholder="John Doe">
+                </div>
+
+                <div class="form-group">
+                    <label for="card-number">Card Number</label>
+                    <input type="text" id="card-number" class="form-control" placeholder="1234 5678 9012 3456" maxlength="19">
+                </div>
+
+                <div style="display: flex; gap: 1rem; margin-bottom: 1.5rem;">
+                    <div style="flex: 1;">
+                        <label for="expiry" style="display: block; margin-bottom: 0.5rem; font-weight: 500; font-size: 0.875rem;">Expiry Date</label>
+                        <input type="text" id="expiry" class="form-control" placeholder="MM/YY">
+                    </div>
+                    <div style="flex: 1;">
+                        <label for="cvv" style="display: block; margin-bottom: 0.5rem; font-weight: 500; font-size: 0.875rem;">CVV</label>
+                        <input type="password" id="cvv" class="form-control" placeholder="123" maxlength="3">
+                    </div>
+                </div>
+
+                <div style="background: var(--bg-color); padding: 1rem; border-radius: var(--radius); margin-bottom: 1.5rem; text-align: center;">
+                    <strong>Amount to Pay: </strong> <span id="payment-total" style="color: var(--primary-color); font-weight: bold; font-size: 1.2rem;"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%;" id="pay-btn">Pay Now</button>
+            </form>
+        </div>
+    </main>
+
+    <script src="js/validation.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (localStorage.getItem('isLoggedIn') !== 'true') {
+                window.location.href = 'login.html';
+            }
+            const total = localStorage.getItem('cartTotal');
+            if (!total || total === '0.00') {
+                window.location.href = 'cart.html';
+            }
+            document.getElementById('payment-total').textContent = `$${total}`;
+        });
+    </script>
+</body>
+</html>

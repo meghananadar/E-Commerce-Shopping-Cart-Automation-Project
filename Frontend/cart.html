@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart - E-Commerce Shopping</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                ShopSmart
+            </div>
+            <div class="nav-links">
+                <span id="user-display" style="color: var(--text-light); font-weight: 500; margin-right: 1rem;"></span>
+                <a href="home.html">Home</a>
+                <a href="products.html">Products</a>
+                <a href="orders.html">Orders</a>
+                <a href="wishlist.html" id="wishlist-link">Wishlist</a>
+                <a href="cart.html" class="cart-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+                    <span id="cart-count" style="display: none;">0</span>
+                </a>
+                <a href="#" id="logout-btn" style="color: var(--error-color);">Logout</a>
+            </div>
+        </nav>
+    </header>
+
+    <main style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem;">
+        <div class="card">
+            <h2>Your Shopping Cart</h2>
+            <div id="cart-items" style="margin-top: 1.5rem;">
+                <!-- Cart items dynamically injected -->
+            </div>
+        </div>
+
+        <div>
+            <div class="cart-summary">
+                <h3 style="margin-bottom: 1.5rem;">Order Summary</h3>
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span id="cart-total">$0.00</span>
+                </div>
+                <div class="summary-row">
+                    <span>Shipping</span>
+                    <span>Free</span>
+                </div>
+                <div class="summary-row summary-total">
+                    <span>Total</span>
+                    <span id="cart-total-final" style="color: var(--primary-color);">-</span>
+                </div>
+                <a href="checkout.html" class="btn btn-primary" id="checkout-btn" style="width: 100%; margin-top: 1.5rem;">Proceed to Checkout</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 ShopSmart E-Commerce. All rights reserved.</p>
+    </footer>
+
+    <script src="js/products.js"></script> <!-- for updateCartCount -->
+    <script src="js/cart.js"></script>
+    <script src="js/validation.js"></script>
+    <script>
+        // Update final total to match subtotal as shipping is free
+        const observer = new MutationObserver(() => {
+            const totalText = document.getElementById('cart-total').textContent;
+            document.getElementById('cart-total-final').textContent = totalText;
+        });
+        observer.observe(document.getElementById('cart-total'), { childList: true });
+    </script>
+</body>
+</html>

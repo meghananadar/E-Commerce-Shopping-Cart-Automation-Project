@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - E-Commerce Shopping</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                ShopSmart
+            </div>
+            <div class="nav-links">
+                <span id="user-display" style="color: var(--text-light); font-weight: 500; margin-right: 1rem;"></span>
+                <a href="home.html">Home</a>
+                <a href="products.html">Products</a>
+                <a href="orders.html">Orders</a>
+                <a href="wishlist.html" id="wishlist-link">Wishlist</a>
+                <a href="cart.html" class="cart-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+                    <span id="cart-count" style="display: none;">0</span>
+                </a>
+                <a href="#" id="logout-btn" style="color: var(--error-color);">Logout</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div style="background: var(--card-bg); padding: 3rem 2rem; border-radius: var(--radius); text-align: center; margin-bottom: 2rem; box-shadow: var(--shadow-sm);">
+            <h1 style="font-size: 2.5rem; margin-bottom: 1rem; color: var(--primary-color);">Welcome to ShopSmart</h1>
+            <p style="color: var(--text-light); font-size: 1.1rem; max-width: 600px; margin: 0 auto;">Discover our premium selection of products crafted just for you. Quality, style, and innovation delivered straight to your door.</p>
+        </div>
+
+        <div class="search-container">
+            <input type="text" id="search-input" class="form-control search-input" placeholder="Search for products...">
+            <button id="search-btn" class="btn btn-primary">Search</button>
+        </div>
+
+        <div id="product-list" class="product-grid">
+            <!-- Products will be dynamically injected here -->
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 ShopSmart E-Commerce. All rights reserved.</p>
+    </footer>
+
+    <script src="js/validation.js"></script>
+    <script src="js/products.js"></script>
+</body>
+</html>
