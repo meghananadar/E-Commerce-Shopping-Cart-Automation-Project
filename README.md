@@ -31,6 +31,38 @@ Welcome to the **E-Commerce Shopping Cart Automation Project**! This project is 
 └── Screenshots/              # Automatically generated test evidence
 ```
 
+## 🧪 Detailed Test Cases Executed
+
+The suite automates 19 distinct test cases spanning across 5 core modules of the application. When run in cross-browser mode, these yield 38+ total test executions.
+
+### 1. Login Module (Data-Driven Testing)
+* **Valid Login:** Verifies successful login with correct admin credentials.
+* **Invalid Login:** Verifies error handling for wrong username/password combinations.
+* **SQL Injection Test:** Verifies the login form securely rejects malicious input (e.g., `' OR '1'='1`).
+* **Empty Credentials:** Verifies form validation when submitting completely blank fields.
+
+### 2. Search Module (Functional Testing)
+* **Search Existing Product:** Validates that searching for an existing product (e.g., "Headphones") returns correct results.
+* **Search Unavailable Product:** Validates that searching for a non-existent item returns the "No products found" message.
+* **Empty Search Field:** Validates that submitting an empty search query returns all default products.
+* **Filter by Category:** Validates the category dropdown effectively filters the DOM elements (e.g., "Electronics").
+
+### 3. Cart Module (Functional Testing)
+* **Add to Cart:** Validates that clicking "Add to Cart" successfully stages the item in the Cart page.
+* **Increase Quantity:** Verifies that adding the same item multiple times increments the quantity counter correctly.
+* **Remove Product:** Validates the "Remove" button clears the item and triggers the "Your cart is empty" state.
+* **Verify Total Price Calculation:** Injects mocked cart items via LocalStorage and verifies that the `Total Price` mathematically computes correctly.
+
+### 4. Checkout Module (UI Automation)
+* **Empty Address Field:** Verifies the checkout form blocks submission if the shipping address is missing.
+* **Invalid Phone Number:** Validates regex parsing by rejecting phone numbers that do not meet the 10-digit requirement.
+* **Successful Navigation:** Verifies that entering valid checkout details successfully routes the user to the Payment gateway.
+
+### 5. Payment Module (Regression / E2E Testing)
+* **Empty Payment Fields:** Ensures the payment form cannot be submitted blank.
+* **Invalid Card Number:** Verifies Luhn-algorithm or basic length validation rejects invalid card sequences.
+* **Valid Order Placement:** Submits a fully valid E2E payment payload and verifies the system routes to the "Order Successful!" confirmation page.
+
 ## 🛠️ Technology Stack
 * **Language:** Java
 * **Automation Tool:** Selenium WebDriver (v4.20.0 with native Selenium Manager)
